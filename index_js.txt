@@ -1,0 +1,26 @@
+index.js
+// index.js
+jQuery(async () => {
+    // 1. 只放最基础的壳子
+    const shellHTML = `
+        <div id="mufy-plugin-trigger"></div>
+        <div id="mufy-plugin-panel">
+            <div id="mufy-content-area">
+                </div>
+        </div>
+        <audio id="m-audio"></audio>
+    `;
+    $('body').append(shellHTML);
+
+    // 2. 开关逻辑
+    $('#mufy-plugin-trigger').on('click', function() {
+        $(this).toggleClass('is-open');
+        $('#mufy-plugin-panel').toggleClass('is-open');
+    });
+
+    // 3. 【核心】换肤功能：想看哪个组件，就调用这个函数
+    window.loadMufyWidget = function(widgetId) {
+        // 以后从 skins/widget_n.js 里加载 HTML 塞进 #mufy-content-area
+        console.log("正在搬运玩具：" + widgetId);
+    };
+});
